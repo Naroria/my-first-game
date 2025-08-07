@@ -40,7 +40,7 @@ def main():
                 sys.exit()
             for bullet in shots:
                 if asteroid.collision(bullet):
-                    asteroid.kill()
+                    asteroid.split()
                     bullet.kill()
         pygame.display.flip()
         dt = frameRate.tick(60)/1000
