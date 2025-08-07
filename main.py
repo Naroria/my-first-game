@@ -1,7 +1,7 @@
 # this allows us to use code from
 # the open-source pygame library
 # throughout this file
-import pygame
+import pygame, sys
 from constants import *
 from player import Player
 from asteroid import Asteroid
@@ -31,6 +31,10 @@ def main():
         for piece in drawable:
             piece.draw(screen)
         updatable.update(dt)
+        for asteroid in asteroids:
+            if player.collision(asteroid):
+                print("Game over!")
+                sys.exit()
         pygame.display.flip()
         dt = frameRate.tick(60)/1000
 
